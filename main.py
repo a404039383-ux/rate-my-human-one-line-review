@@ -16,6 +16,8 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 # The competition's gate: the entry must be 1-200 characters, no more.
 MAX_LENGTH = 200
 MIN_LENGTH = 1
+# One line only: no trailing newline, so the file holds exactly the review.
+WRITE_NEWLINE = False
 
 
 def build_entry() -> str:
@@ -32,8 +34,10 @@ def main() -> None:
     """Write the review to /output/entry.txt, creating the folder first."""
     entry = build_entry()
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(entry)
+        if WRITE_NEWLINE:
+            f.write("\n")
 
 
 if __name__ == "__main__":
